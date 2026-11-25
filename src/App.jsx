@@ -1,4 +1,5 @@
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import { useState } from 'react';
+import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
 import Home from './pages/Home'; //coment
 import Products from './pages/Products';
 import About from './pages/About';
@@ -7,11 +8,24 @@ import Navbar from './components/NavBar';
 import Login from './pages/Login';
 
 function App(){
+  //Estado que indica si el usuario inició sesión
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  
+
   return(
     <BrowserRouter>
-      <Navbar />
+       {/*Mostrar el navbar solo si el usuario está autenticado*/}
+      {isAuthenticated && (
+       <Navbar/>
+      )}
       <Routes>
-        <Route path='/' element={<Login />} />
+        <Route 
+          path='/' 
+          element={
+            isAuthenticated
+            ? <Navigate to="/products" />
+            : <Login setIsAuthenticated={setIsAuthenticated}/>
+          } />
         <Route path='/products' element={<Products />} />
         <Route path='/about' element={<About />} />
         <Route path='/contact' element={<Contact />} />
