@@ -11,6 +11,7 @@ function ProductCard({product}){
             <h2>{product.title}</h2>
             <p>{product.description}</p>
             <h3>${product.price}</h3>
+            <p>{product.stock >0 ?`In Stock:${product.stock}`:"Out of Stock"} </p>
         </article>
     )
 }
